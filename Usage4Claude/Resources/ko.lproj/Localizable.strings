@@ -398,3 +398,15 @@
 "weblogin.success" = "계정이 추가되었습니다: %@";
 "weblogin.cloudflare_blocked" = "페이지를 로드할 수 없는 경우 수동 입력을 사용해 주세요.";
 "weblogin.privacy_notice" = "로그인 정보는 로컬에서만 사용되며 시스템 Keychain에 안전하게 저장됩니다.";
+
+// MARK: - Usage Pacing
+"pacing.status" = "페이스";
+"pacing.on_track" = "정상";
+"pacing.over_pacing" = "초과 +%d%%";
+"pacing.under_pacing" = "여유 -%d%%";
+"pacing.over_detail" = "+%d%% 초과";
+"pacing.under_detail" = "-%d%% 여유";
+"pacing.settings_title" = "사용 페이스";
+"pacing.settings_hint" = "사용 페이스를 모니터링하여 할당량 활용 최적화";
+"pacing.enable" = "페이스 표시기 활성화";
+"pacing.sensitivity" = "감도 임계값";

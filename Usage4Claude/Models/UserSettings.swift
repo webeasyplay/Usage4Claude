@@ -465,6 +465,22 @@ class UserSettings: ObservableObject {
         }
     }
 
+    /// 是否启用配速指示
+    @Published var pacingEnabled: Bool {
+        didSet {
+            defaults.set(pacingEnabled, forKey: "pacingEnabled")
+            NotificationCenter.default.post(name: .settingsChanged, object: nil)
+        }
+    }
+
+    /// 配速灵敏度阈值（百分比，5~30）
+    @Published var pacingThreshold: Double {
+        didSet {
+            defaults.set(pacingThreshold, forKey: "pacingThreshold")
+            NotificationCenter.default.post(name: .settingsChanged, object: nil)
+        }
+    }
+
     /// 开机启动设置
     @Published var launchAtLogin: Bool {
         didSet {
@@ -795,6 +811,10 @@ class UserSettings: ObservableObject {
         // 加载通知设置，默认开启
         self.notificationsEnabled = defaults.object(forKey: "notificationsEnabled") as? Bool ?? true
 
+        // 加载配速设置，默认开启，阈值 15%
+        self.pacingEnabled = defaults.object(forKey: "pacingEnabled") as? Bool ?? true
+        self.pacingThreshold = defaults.object(forKey: "pacingThreshold") as? Double ?? 15.0
+
         // 初始化开机启动设置
         self.launchAtLogin = defaults.bool(forKey: "launchAtLogin")
 
@@ -910,6 +930,8 @@ class UserSettings: ObservableObject {
         displayMode = .smart
         customDisplayTypes = [.fiveHour, .sevenDay, .extraUsage]
         notificationsEnabled = true
+        pacingEnabled = true
+        pacingThreshold = 15.0
 
         // 重置智能模式状态
         lastUtilization = nil

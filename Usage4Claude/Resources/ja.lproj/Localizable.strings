@@ -399,3 +399,15 @@
 "weblogin.success" = "アカウントを追加しました：%@";
 "weblogin.cloudflare_blocked" = "ページが読み込めない場合は、手動入力をご利用ください。";
 "weblogin.privacy_notice" = "ログイン情報はローカルでのみ使用され、システムの Keychain に安全に保存されます。";
+
+// MARK: - Usage Pacing
+"pacing.status" = "ペース";
+"pacing.on_track" = "正常";
+"pacing.over_pacing" = "超過 +%d%%";
+"pacing.under_pacing" = "余裕 -%d%%";
+"pacing.over_detail" = "+%d%% 超過";
+"pacing.under_detail" = "-%d%% 余裕";
+"pacing.settings_title" = "使用ペース";
+"pacing.settings_hint" = "使用ペースを監視してクォータ活用を最適化";
+"pacing.enable" = "ペースインジケーターを有効化";
+"pacing.sensitivity" = "感度しきい値";

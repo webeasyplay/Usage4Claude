@@ -259,6 +259,51 @@ struct GeneralSettingsView: View {
                     }
                 }
 
+                // 配速设置卡片
+                SettingCard(
+                    icon: "speedometer",
+                    iconColor: .teal,
+                    title: L.Pacing.settingsTitle,
+                    hint: L.Pacing.settingsHint
+                ) {
+                    VStack(alignment: .leading, spacing: 12) {
+                        HStack {
+                            Toggle("", isOn: $settings.pacingEnabled)
+                                .toggleStyle(.switch)
+                                .controlSize(.mini)
+                                .focusable(false)
+                                .labelsHidden()
+                            Text(L.Pacing.enable)
+                            Spacer()
+                        }
+
+                        if settings.pacingEnabled {
+                            Divider()
+
+                            VStack(alignment: .leading, spacing: 8) {
+                                HStack {
+                                    Text(L.Pacing.sensitivity)
+                                        .font(.subheadline)
+                                        .foregroundColor(.secondary)
+                                    Spacer()
+                                    Text("\(Int(settings.pacingThreshold))%")
+                                        .font(.subheadline)
+                                        .fontWeight(.medium)
+                                        .foregroundColor(.teal)
+                                }
+
+                                Slider(
+                                    value: $settings.pacingThreshold,
+                                    in: 5...30,
+                                    step: 5
+                                )
+                                .tint(.teal)
+                            }
+                            .padding(.leading, 20)
+                        }
+                    }
+                }
+
                 // 外观设置卡片
                 SettingCard(
                     icon: "circle.lefthalf.filled",

@@ -400,3 +400,15 @@
 "weblogin.success" = "Successfully added account: %@";
 "weblogin.cloudflare_blocked" = "If the page won't load, please use manual input instead.";
 "weblogin.privacy_notice" = "Your credentials are only used locally and stored securely in the system Keychain.";
+
+// MARK: - Usage Pacing
+"pacing.status" = "Pace";
+"pacing.on_track" = "On Track";
+"pacing.over_pacing" = "Over +%d%%";
+"pacing.under_pacing" = "Surplus -%d%%";
+"pacing.over_detail" = "+%d%% ahead";
+"pacing.under_detail" = "-%d%% surplus";
+"pacing.settings_title" = "Usage Pacing";
+"pacing.settings_hint" = "Monitor your usage pace to optimize quota utilization";
+"pacing.enable" = "Enable Pacing Indicator";
+"pacing.sensitivity" = "Sensitivity Threshold";

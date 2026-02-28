@@ -399,3 +399,15 @@
 "weblogin.success" = "已成功新增帳戶：%@";
 "weblogin.cloudflare_blocked" = "如果頁面無法載入，請使用手動輸入方式。";
 "weblogin.privacy_notice" = "您的登入資訊僅在本機使用，並安全儲存於系統 Keychain 中。";
+
+// MARK: - Usage Pacing
+"pacing.status" = "配速";
+"pacing.on_track" = "正常";
+"pacing.over_pacing" = "超前 +%d%%";
+"pacing.under_pacing" = "剩餘 -%d%%";
+"pacing.over_detail" = "超前 +%d%%";
+"pacing.under_detail" = "剩餘 -%d%%";
+"pacing.settings_title" = "使用配速";
+"pacing.settings_hint" = "監控用量配速，最佳化額度利用";
+"pacing.enable" = "啟用配速指示";
+"pacing.sensitivity" = "靈敏度閾值";

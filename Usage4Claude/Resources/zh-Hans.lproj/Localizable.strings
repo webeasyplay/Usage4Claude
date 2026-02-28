@@ -398,3 +398,15 @@
 "weblogin.success" = "已成功添加账户：%@";
 "weblogin.cloudflare_blocked" = "如果页面无法加载，请使用手动输入方式。";
 "weblogin.privacy_notice" = "您的登录信息仅在本地使用，并安全存储于系统 Keychain 中。";
+
+// MARK: - Usage Pacing
+"pacing.status" = "配速";
+"pacing.on_track" = "正常";
+"pacing.over_pacing" = "超前 +%d%%";
+"pacing.under_pacing" = "剩余 -%d%%";
+"pacing.over_detail" = "超前 +%d%%";
+"pacing.under_detail" = "剩余 -%d%%";
+"pacing.settings_title" = "使用配速";
+"pacing.settings_hint" = "监控用量配速，优化额度利用";
+"pacing.enable" = "启用配速指示";
+"pacing.sensitivity" = "灵敏度阈值";

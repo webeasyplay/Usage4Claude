@@ -50,6 +50,30 @@ struct UnifiedLimitRow: View {
     let data: UsageData
     let showRemainingMode: Bool
 
+    /// 配速信息（由父视图计算传入）
+    private var pacingInfo: PacingInfo {
+        guard UserSettings.shared.pacingEnabled,
+              let limitData = limitDataForType else {
+            return .notAvailable
+        }
+        return PacingCalculator.calculatePacing(
+            for: type,
+            limitData: limitData,
+            threshold: UserSettings.shared.pacingThreshold / 100.0
+        )
+    }
+
+    /// 获取当前类型对应的 LimitData
+    private var limitDataForType: UsageData.LimitData? {
+        switch type {
+        case .fiveHour: return data.fiveHour
+        case .sevenDay: return data.sevenDay
+        case .opusWeekly: return data.opus
+        case .sonnetWeekly: return data.sonnet
+        case .extraUsage: return nil
+        }
+    }
+
     var body: some View {
         HStack(spacing: 6) {
             // 图标
@@ -59,6 +83,13 @@ struct UnifiedLimitRow: View {
             Text(limitName)
                 .font(.system(size: 12))
                 .foregroundColor(.secondary)
+
+            // 配速提示（仅在非 onTrack 和非 notAvailable 时显示）
+            if pacingInfo.status == .overPacing || pacingInfo.status == .underPacing {
+                Text(pacingText)
+                    .font(.system(size: 10, weight: .medium))
+                    .foregroundColor(pacingInfo.status == .overPacing ? .red : .blue)
+            }
 
             Spacer()
 
@@ -74,7 +105,7 @@ struct UnifiedLimitRow: View {
         }
         .padding(.vertical, 6)
         .padding(.horizontal, 12)
-        .background(Color.gray.opacity(0.1))
+        .background(pacingBackgroundColor)
         .cornerRadius(8)
     }
 
@@ -107,6 +138,31 @@ struct UnifiedLimitRow: View {
             return .blue  // 7天Sonnet用蓝色
         case .extraUsage:
             return .pink
+        }
+    }
+
+    /// 配速提示文字
+    private var pacingText: String {
+        let delta = Int(abs(pacingInfo.paceDelta * 100))
+        switch pacingInfo.status {
+        case .overPacing:
+            return L.Pacing.overDetail(delta)
+        case .underPacing:
+            return L.Pacing.underDetail(delta)
+        default:
+            return ""
+        }
+    }
+
+    /// 配速背景色
+    private var pacingBackgroundColor: Color {
+        switch pacingInfo.status {
+        case .overPacing:
+            return Color.red.opacity(0.08)
+        case .underPacing:
+            return Color.blue.opacity(0.08)
+        default:
+            return Color.gray.opacity(0.1)
         }
     }
 

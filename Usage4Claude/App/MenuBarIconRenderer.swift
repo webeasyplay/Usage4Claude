@@ -81,6 +81,15 @@ class MenuBarIconRenderer {
         // 如果需要徽章，添加徽章
         if hasUpdate {
             icon = addBadgeToImage(icon)
+        } else if settings.pacingEnabled {
+            // 仅在没有 update 徽章时显示配速徽章（避免视觉冲突）
+            let pacingStatus = PacingCalculator.overallPacingStatus(
+                data: data,
+                threshold: settings.pacingThreshold / 100.0
+            )
+            if pacingStatus == .overPacing || pacingStatus == .underPacing {
+                icon = addPacingBadge(icon, status: pacingStatus)
+            }
         }
 
         return icon
@@ -325,6 +334,37 @@ class MenuBarIconRenderer {
 
         NSGraphicsContext.saveGraphicsState()
         NSColor.systemRed.setFill()
+        NSBezierPath(ovalIn: badgeRect).fill()
+        NSGraphicsContext.restoreGraphicsState()
+
+        badgedImage.unlockFocus()
+        badgedImage.isTemplate = baseImage.isTemplate
+
+        return badgedImage
+    }
+
+    /// 在图标上添加配速徽章（小色点）
+    /// - Parameters:
+    ///   - baseImage: 基础图标
+    ///   - status: 配速状态
+    /// - Returns: 带有配速徽章的图标
+    private func addPacingBadge(_ baseImage: NSImage, status: PaceStatus) -> NSImage {
+        let size = baseImage.size
+        let expandedSize = NSSize(width: size.width + 2.5, height: size.height + 2.5)
+        let badgedImage = NSImage(size: expandedSize)
+
+        badgedImage.lockFocus()
+        baseImage.draw(in: NSRect(origin: .zero, size: size))
+
+        let badgeRadius: CGFloat = 2.0
+        let badgeDiameter = badgeRadius * 2
+        let badgeX = expandedSize.width - badgeDiameter - 1.5
+        let badgeY = expandedSize.height - badgeDiameter - 1.5
+        let badgeRect = NSRect(x: badgeX, y: badgeY, width: badgeDiameter, height: badgeDiameter)
+
+        NSGraphicsContext.saveGraphicsState()
+        let badgeColor: NSColor = status == .overPacing ? .systemOrange : .systemBlue
+        badgeColor.setFill()
         NSBezierPath(ovalIn: badgeRect).fill()
         NSGraphicsContext.restoreGraphicsState()
 

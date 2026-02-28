@@ -476,6 +476,24 @@ enum L {
         static var preview: String { localized("settings.general.time_format_preview") }
     }
 
+    // MARK: - Pacing
+    enum Pacing {
+        static var status: String { localized("pacing.status") }
+        static var onTrack: String { localized("pacing.on_track") }
+        static var overPacing: String { localized("pacing.over_pacing") }
+        static var underPacing: String { localized("pacing.under_pacing") }
+        static func overDetail(_ delta: Int) -> String {
+            String(format: localized("pacing.over_detail"), delta)
+        }
+        static func underDetail(_ delta: Int) -> String {
+            String(format: localized("pacing.under_detail"), delta)
+        }
+        static var settingsTitle: String { localized("pacing.settings_title") }
+        static var settingsHint: String { localized("pacing.settings_hint") }
+        static var enable: String { localized("pacing.enable") }
+        static var sensitivity: String { localized("pacing.sensitivity") }
+    }
+
     // MARK: - Helper Methods
     
     /// 本地化字符串辅助方法

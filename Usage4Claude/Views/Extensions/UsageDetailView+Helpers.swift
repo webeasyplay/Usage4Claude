@@ -281,4 +281,61 @@ extension UsageDetailView {
 
         return attributedString
     }
+
+    // MARK: - Pacing Helper
+
+    /// 计算配速文字和颜色
+    private func pacingDisplay(
+        for type: LimitType,
+        limitData: UsageData.LimitData
+    ) -> (text: String, color: Color)? {
+        let info = PacingCalculator.calculatePacing(
+            for: type,
+            limitData: limitData,
+            threshold: UserSettings.shared.pacingThreshold / 100.0
+        )
+        guard info.status != .notAvailable else { return nil }
+
+        let delta = Int(abs(info.paceDelta * 100))
+        switch info.status {
+        case .overPacing:
+            return (L.Pacing.overDetail(delta), .red)
+        case .underPacing:
+            return (L.Pacing.underDetail(delta), .blue)
+        default:
+            return (L.Pacing.onTrack, .green)
+        }
+    }
+
+    /// 配速信息行（单限制模式第3行）
+    @ViewBuilder
+    func pacingInfoRow(
+        for type: LimitType,
+        limitData: UsageData.LimitData,
+        tintColor: Color = .blue
+    ) -> some View {
+        if let display = pacingDisplay(for: type, limitData: limitData) {
+            HStack {
+                Image(systemName: "speedometer")
+                    .foregroundColor(tintColor)
+                    .frame(width: 8)
+                    .font(.system(size: 12))
+
+                Text(L.Pacing.status)
+                    .font(.system(size: 12))
+                    .foregroundColor(.secondary)
+
+                Spacer()
+
+                Text(display.text)
+                    .font(.system(size: 12))
+                    .fontWeight(.medium)
+                    .foregroundColor(display.color)
+            }
+            .padding(.vertical, 6)
+            .padding(.horizontal, 12)
+            .background(Color.gray.opacity(0.1))
+            .cornerRadius(8)
+        }
+    }
 }

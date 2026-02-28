@@ -83,8 +83,9 @@ struct UsageDetailView: View {
         let rowHeight: CGFloat = 26
         let spacing: CGFloat = 5
 
-        // 单限制固定显示2行，双限制和3+限制显示对应行数
-        let rowCount = activeCount == 1 ? 2 : activeCount
+        // 单限制固定显示2行（或3行含配速），双限制和3+限制显示对应行数
+        let pacingRow = (activeCount == 1 && UserSettings.shared.pacingEnabled) ? 1 : 0
+        let rowCount = activeCount == 1 ? (2 + pacingRow) : activeCount
         let textHeight = CGFloat(rowCount) * rowHeight + CGFloat(max(0, rowCount - 1)) * spacing
 
         return baseHeight + textHeight
@@ -424,6 +425,11 @@ struct UsageDetailView: View {
                                         title: L.Usage.resetTime,
                                         value: fiveHour.formattedResetTimeShort
                                     )
+
+                                    // 配速行
+                                    if UserSettings.shared.pacingEnabled {
+                                        pacingInfoRow(for: .fiveHour, limitData: fiveHour)
+                                    }
                                 }
                             } else if singleType == .sevenDay, let sevenDay = data.sevenDay {
                                 // 场景1b：只显示7天限制（使用紫色）
@@ -441,6 +447,11 @@ struct UsageDetailView: View {
                                         value: sevenDay.formattedResetDateLong,
                                         tintColor: .purple
                                     )
+
+                                    // 配速行
+                                    if UserSettings.shared.pacingEnabled {
+                                        pacingInfoRow(for: .sevenDay, limitData: sevenDay, tintColor: .purple)
+                                    }
                                 }
                             }
                         }
